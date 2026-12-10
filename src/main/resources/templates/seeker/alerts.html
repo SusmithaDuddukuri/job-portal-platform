@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Job Alerts')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container my-5">
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <h3 class="mb-4">Job Alerts</h3>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <h5>Create New Alert</h5>
+            <form th:action="@{/seeker/alerts}" method="post" th:object="${newAlert}" class="row g-3">
+                <div class="col-md-3">
+                    <input type="text" th:field="*{keywords}" class="form-control" placeholder="Keywords (e.g. Java)">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" th:field="*{location}" class="form-control" placeholder="Location">
+                </div>
+                <div class="col-md-2">
+                    <select th:field="*{jobType}" class="form-select">
+                        <option value="">Any Type</option>
+                        <option value="FULL_TIME">Full Time</option>
+                        <option value="PART_TIME">Part Time</option>
+                        <option value="INTERNSHIP">Internship</option>
+                        <option value="CONTRACT">Contract</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select th:field="*{frequency}" class="form-select">
+                        <option value="DAILY">Daily</option>
+                        <option value="WEEKLY">Weekly</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover bg-white shadow-sm">
+            <thead class="table-light">
+            <tr>
+                <th>Keywords</th>
+                <th>Location</th>
+                <th>Type</th>
+                <th>Frequency</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="alert : ${alerts}">
+                <td th:text="${alert.keywords}"></td>
+                <td th:text="${alert.location}"></td>
+                <td th:text="${alert.jobType}"></td>
+                <td th:text="${alert.frequency}"></td>
+                <td>
+                    <span th:class="${alert.isActive} ? 'badge bg-success' : 'badge bg-secondary'"
+                          th:text="${alert.isActive} ? 'Active' : 'Paused'"></span>
+                </td>
+                <td>
+                    <form th:action="@{/seeker/alerts/{id}/toggle(id=${alert.id})}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-warning" th:text="${alert.isActive} ? 'Pause' : 'Activate'">Toggle</button>
+                    </form>
+                    <form th:action="@{/seeker/alerts/{id}/delete(id=${alert.id})}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this alert?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${alerts.isEmpty()}">
+                <td colspan="6" class="text-center text-muted py-4">No alerts created yet</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <a href="/seeker/dashboard" class="btn btn-outline-secondary">Back</a>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

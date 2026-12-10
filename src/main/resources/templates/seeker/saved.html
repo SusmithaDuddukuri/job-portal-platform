@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Saved Jobs')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container my-5">
+    <h3 class="mb-4">Saved Jobs</h3>
+    <div class="row g-3">
+        <div class="col-md-6" th:each="sj : ${savedJobs}">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5><a th:href="@{/jobs/{id}(id=${sj.job.id})}" th:text="${sj.job.title}"></a></h5>
+                    <p class="text-muted mb-1" th:text="${sj.job.employer != null ? sj.job.employer.companyName : ''}"></p>
+                    <p class="small"><i class="bi bi-geo-alt"></i> <span th:text="${sj.job.location}"></span>
+                        &nbsp;|&nbsp; <span th:text="${sj.job.salaryRange}"></span></p>
+                    <small class="text-muted">Saved on <span th:text="${#temporals.format(sj.savedAt, 'dd MMM yyyy')}"></span></small>
+                </div>
+            </div>
+        </div>
+        <div th:if="${savedJobs.isEmpty()}" class="col-12 text-center text-muted py-5">
+            No saved jobs. <a href="/">Browse jobs</a> and save the ones you like.
+        </div>
+    </div>
+    <a href="/seeker/dashboard" class="btn btn-outline-secondary mt-3">Back</a>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

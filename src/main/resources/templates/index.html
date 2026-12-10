@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Find Your Dream Job')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<section class="hero mb-5">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold mb-3">Find Your Dream Job</h1>
+        <p class="lead mb-4">Search thousands of jobs from top companies. Apply in minutes.</p>
+        <form action="/" method="get" class="row g-2 justify-content-center">
+            <div class="col-md-4">
+                <input type="text" name="keyword" class="form-control form-control-lg" placeholder="Job title, skills..." th:value="${keyword}">
+            </div>
+            <div class="col-md-3">
+                <input type="text" name="location" class="form-control form-control-lg" placeholder="Location" th:value="${location}">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-light btn-lg w-100"><i class="bi bi-search"></i> Search</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<main class="container mb-5">
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${success}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="mb-0"><i class="bi bi-briefcase me-2"></i>Latest Jobs
+            <span class="badge bg-primary ms-2" th:text="${jobs.size()}">0</span>
+        </h4>
+        <div class="d-flex gap-2">
+            <select name="jobType" class="form-select form-select-sm" onchange="filterJobs()" id="jobTypeFilter">
+                <option value="">All Types</option>
+                <option value="FULL_TIME" th:selected="${jobType=='FULL_TIME'}">Full Time</option>
+                <option value="PART_TIME" th:selected="${jobType=='PART_TIME'}">Part Time</option>
+                <option value="CONTRACT" th:selected="${jobType=='CONTRACT'}">Contract</option>
+                <option value="INTERNSHIP" th:selected="${jobType=='INTERNSHIP'}">Internship</option>
+            </select>
+            <select name="experienceLevel" class="form-select form-select-sm" onchange="filterJobs()" id="expFilter">
+                <option value="">All Levels</option>
+                <option value="ENTRY" th:selected="${experienceLevel=='ENTRY'}">Entry</option>
+                <option value="MID" th:selected="${experienceLevel=='MID'}">Mid</option>
+                <option value="SENIOR" th:selected="${experienceLevel=='SENIOR'}">Senior</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row g-4" th:if="${!jobs.isEmpty()}">
+        <div class="col-md-6 col-lg-4" th:each="job : ${jobs}">
+            <div class="card job-card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="badge bg-primary-subtle text-primary badge-jobtype" th:text="${job.jobType}">FULL_TIME</span>
+                        <small class="text-muted" th:text="${#temporals.format(job.createdAt, 'dd MMM yyyy')}">Date</small>
+                    </div>
+                    <h5 class="card-title mb-1">
+                        <a th:href="@{/jobs/{id}(id=${job.id})}" class="text-decoration-none text-dark" th:text="${job.title}">Job Title</a>
+                    </h5>
+                    <p class="text-muted small mb-2" th:if="${job.employer != null}">
+                        <i class="bi bi-building me-1"></i>
+                        <span th:text="${job.employer.companyName}">Company</span>
+                    </p>
+                    <p class="card-text text-secondary small" th:text="${#strings.abbreviate(job.description, 120)}">Description</p>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-light text-dark"><i class="bi bi-geo-alt me-1"></i><span th:text="${job.location}">Location</span></span>
+                        <span class="badge bg-light text-dark"><i class="bi bi-cash me-1"></i><span th:text="${job.salaryRange}">Salary</span></span>
+                        <span class="badge bg-light text-dark" th:text="${job.experienceLevel}">Level</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-0 pt-0">
+                    <a th:href="@{/jobs/{id}(id=${job.id})}" class="btn btn-outline-primary btn-sm w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${jobs.isEmpty()}" class="text-center py-5">
+        <i class="bi bi-inbox display-1 text-muted"></i>
+        <h4 class="mt-3">No jobs found</h4>
+        <p class="text-muted">Try adjusting your search filters</p>
+        <a href="/" class="btn btn-primary">Clear Filters</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script>
+function filterJobs() {
+    const params = new URLSearchParams(window.location.search);
+    const jt = document.getElementById('jobTypeFilter').value;
+    const el = document.getElementById('expFilter').value;
+    if (jt) params.set('jobType', jt); else params.delete('jobType');
+    if (el) params.set('experienceLevel', el); else params.delete('experienceLevel');
+    window.location.search = params.toString();
+}
+</script>
+</body>
+</html>

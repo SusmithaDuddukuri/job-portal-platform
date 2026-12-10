@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Post Job')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <h3 th:text="${job.id != null} ? 'Edit Job' : 'Post a New Job'">Post Job</h3>
+                    <hr>
+                    <form th:action="${job.id != null} ? @{/employer/jobs/{id}(id=${job.id})} : @{/employer/jobs}" method="post" th:object="${job}">
+                        <div class="mb-3">
+                            <label class="form-label">Job Title *</label>
+                            <input type="text" th:field="*{title}" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description *</label>
+                            <textarea th:field="*{description}" class="form-control" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Requirements</label>
+                            <textarea th:field="*{requirements}" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Responsibilities</label>
+                            <textarea th:field="*{responsibilities}" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Location</label>
+                                <input type="text" th:field="*{location}" class="form-control">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Job Type</label>
+                                <select th:field="*{jobType}" class="form-select">
+                                    <option value="FULL_TIME">Full Time</option>
+                                    <option value="PART_TIME">Part Time</option>
+                                    <option value="CONTRACT">Contract</option>
+                                    <option value="INTERNSHIP">Internship</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Experience</label>
+                                <select th:field="*{experienceLevel}" class="form-select">
+                                    <option value="ENTRY">Entry</option>
+                                    <option value="MID">Mid</option>
+                                    <option value="SENIOR">Senior</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-3">
+                                <label class="form-label">Salary Min</label>
+                                <input type="text" th:field="*{salaryMin}" class="form-control">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Salary Max</label>
+                                <input type="text" th:field="*{salaryMax}" class="form-control">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Currency</label>
+                                <input type="text" th:field="*{currency}" class="form-control" placeholder="LPA / INR">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Positions</label>
+                                <input type="number" th:field="*{positions}" class="form-control" min="1">
+                            </div>
+                        </div>
+                        <div class="mb-3" th:if="${job.id != null}">
+                            <label class="form-label">Status</label>
+                            <select th:field="*{status}" class="form-select">
+                                <option value="ACTIVE">Active</option>
+                                <option value="CLOSED">Closed</option>
+                                <option value="DRAFT">Draft</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" th:text="${job.id != null} ? 'Update Job' : 'Post Job'">Post</button>
+                        <a href="/employer/dashboard" class="btn btn-outline-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

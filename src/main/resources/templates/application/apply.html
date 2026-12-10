@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Apply for Job')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <h3 class="mb-1">Apply for: <span th:text="${job.title}"></span></h3>
+                    <p class="text-muted" th:if="${job.employer != null}" th:text="${job.employer.companyName}"></p>
+                    <hr>
+                    <form th:action="@{/apply/{id}(id=${job.id})}" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label">Cover Letter</label>
+                            <textarea name="coverLetter" class="form-control" rows="6" placeholder="Write a brief cover letter explaining why you're a great fit..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Upload Resume (PDF/DOC, max 5MB)</label>
+                            <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx">
+                            <div class="form-text">Leave empty to use your profile resume</div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-send me-2"></i>Submit Application</button>
+                            <a th:href="@{/jobs/{id}(id=${job.id})}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

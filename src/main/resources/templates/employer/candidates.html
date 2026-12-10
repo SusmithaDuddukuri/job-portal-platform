@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Search Candidates')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container my-5">
+    <h3 class="mb-4"><i class="bi bi-people me-2"></i>Search Candidates</h3>
+    <form method="get" class="row g-2 mb-4">
+        <div class="col-md-4">
+            <input type="text" name="keyword" class="form-control" placeholder="Skills, headline..." th:value="${keyword}">
+        </div>
+        <div class="col-md-3">
+            <input type="text" name="location" class="form-control" placeholder="Location" th:value="${location}">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </form>
+
+    <div class="row g-3">
+        <div class="col-md-6" th:each="c : ${candidates}">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 th:text="${c.user.fullName}">Name</h5>
+                    <p class="text-primary mb-1" th:text="${c.headline}">Headline</p>
+                    <p class="small text-muted" th:text="${c.summary}">Summary</p>
+                    <p class="mb-1"><strong>Skills:</strong> <span th:text="${c.skills}"></span></p>
+                    <p class="mb-1"><strong>Experience:</strong> <span th:text="${c.experience}"></span></p>
+                    <p class="mb-1"><strong>Location:</strong> <span th:text="${c.location}"></span></p>
+                    <p class="mb-0"><strong>Expected:</strong> <span th:text="${c.expectedSalary}"></span></p>
+                </div>
+            </div>
+        </div>
+        <div th:if="${candidates == null || candidates.isEmpty()}" class="col-12 text-center text-muted py-5">
+            No candidates found. Try different keywords.
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

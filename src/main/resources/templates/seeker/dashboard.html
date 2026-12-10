@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Seeker Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 bg-white border-end sidebar p-3">
+            <h6 class="text-muted text-uppercase small mb-3">Job Seeker Menu</h6>
+            <div class="nav flex-column nav-pills">
+                <a class="nav-link active" href="/seeker/dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+                <a class="nav-link" href="/seeker/profile"><i class="bi bi-person me-2"></i>My Profile</a>
+                <a class="nav-link" href="/seeker/applications"><i class="bi bi-file-earmark-text me-2"></i>Applications</a>
+                <a class="nav-link" href="/seeker/saved"><i class="bi bi-bookmark me-2"></i>Saved Jobs</a>
+                <a class="nav-link" href="/seeker/alerts"><i class="bi bi-bell me-2"></i>Job Alerts</a>
+                <a class="nav-link" href="/"><i class="bi bi-search me-2"></i>Browse Jobs</a>
+            </div>
+        </div>
+        <div class="col-md-9 col-lg-10 p-4">
+            <h3 class="mb-4">Welcome, <span th:text="${user.firstName}">User</span>!</h3>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card stat-card shadow-sm bg-primary text-white">
+                        <div class="card-body">
+                            <h6 class="opacity-75">Applications</h6>
+                            <h2 th:text="${applicationCount}">0</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stat-card shadow-sm bg-success text-white">
+                        <div class="card-body">
+                            <h6 class="opacity-75">Saved Jobs</h6>
+                            <h2 th:text="${savedCount}">0</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stat-card shadow-sm bg-info text-white">
+                        <div class="card-body">
+                            <h6 class="opacity-75">Profile Status</h6>
+                            <h5 th:text="${profile.isOpenToWork} ? 'Open to Work' : 'Not Looking'">Open</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h5>Recent Applications</h5>
+            <div class="table-responsive mb-4">
+                <table class="table table-hover bg-white shadow-sm">
+                    <thead class="table-light">
+                    <tr><th>Job</th><th>Company</th><th>Status</th><th>Applied</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="app, iter : ${applications}" th:if="${iter.index < 5}">
+                        <td><a th:href="@{/jobs/{id}(id=${app.job.id})}" th:text="${app.job.title}"></a></td>
+                        <td th:text="${app.job.employer != null ? app.job.employer.companyName : '—'}"></td>
+                        <td><span class="badge bg-secondary" th:text="${app.status}"></span></td>
+                        <td th:text="${#temporals.format(app.appliedAt, 'dd MMM yyyy')}"></td>
+                    </tr>
+                    <tr th:if="${applications.isEmpty()}">
+                        <td colspan="4" class="text-center text-muted">No applications yet. <a href="/">Browse jobs</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
