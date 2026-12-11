@@ -52,15 +52,18 @@
                     <tr><th>Job</th><th>Company</th><th>Status</th><th>Applied</th></tr>
                     </thead>
                     <tbody>
-                    <tr th:each="app, iter : ${applications}" th:if="${iter.index < 5}">
-                        <td><a th:href="@{/jobs/{id}(id=${app.job.id})}" th:text="${app.job.title}"></a></td>
-                        <td th:text="${app.job.employer != null ? app.job.employer.companyName : '—'}"></td>
-                        <td><span class="badge bg-secondary" th:text="${app.status}"></span></td>
-                        <td th:text="${#temporals.format(app.appliedAt, 'dd MMM yyyy')}"></td>
-                    </tr>
-                    <tr th:if="${applications.isEmpty()}">
-                        <td colspan="4" class="text-center text-muted">No applications yet. <a href="/">Browse jobs</a></td>
-                    </tr>
+                        <tr th:each="app, iter : ${applications}" th:if="${iter.index < 5}">
+                            <td>
+                                <a th:if="${app.job != null}" th:href="@{/jobs/{id}(id=${app.job.id})}" th:text="${app.job.title}">Job</a>
+                                <span th:unless="${app.job != null}">—</span>
+                            </td>
+                            <td th:text="${app.job != null and app.job.employer != null} ? ${app.job.employer.companyName} : '—'">Company</td>
+                            <td><span class="badge bg-secondary" th:text="${app.status}">STATUS</span></td>
+                            <td th:text="${app.appliedAt != null} ? ${#temporals.format(app.appliedAt, 'dd MMM yyyy')} : '—'">Date</td>
+                        </tr>
+                        <tr th:if="${applications == null or applications.isEmpty()}">
+                            <td colspan="4" class="text-center text-muted">No applications yet. <a href="/">Browse jobs</a></td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
