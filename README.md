@@ -1,12 +1,12 @@
 # Job Portal & Recruitment Platform
 
-**Task ID:** JV-BN-003  
-**Student Code:** DAS-BN-003  
-**Company:** Data Alcott Systems  
-**Internship:** Online Java Internship Free  
-**Domain:** Bonus Job Portal  
-
-Task Link: https://www.freeinternships.in/blog/
+- **Task ID:** JV-BN-003
+- **Student Code:** DAS-BN-003
+- **Company:** Data Alcott Systems
+- **Task Link:** https://www.freeinternships.in/blog/
+- **GitHub:** https://github.com/SusmithaDudukuri/job-portal-platform
+- **YouTube Demo:** (add after upload)
+- **Live URL:** (add after deploy)
 
 ---
 
