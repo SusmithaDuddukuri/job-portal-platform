@@ -47,12 +47,19 @@ public class ApplicationController {
                         @AuthenticationPrincipal UserDetails userDetails,
                         RedirectAttributes redirectAttributes) {
         try {
+            // Validate cover letter
+            if (coverLetter == null || coverLetter.trim().length() < 20) {
+                redirectAttributes.addFlashAttribute("error", "Cover letter is required (minimum 20 characters).");
+                return "redirect:/apply/" + jobId;
+            }
+
             User user = userService.findByUsername(userDetails.getUsername());
             String resumeUrl = null;
             if (resume != null && !resume.isEmpty()) {
                 resumeUrl = fileStorageService.storeFile(resume);
             }
-            applicationService.applyForJob(jobId, user.getId(), coverLetter, resumeUrl);
+
+            applicationService.applyForJob(jobId, user.getId(), coverLetter.trim(), resumeUrl);
             redirectAttributes.addFlashAttribute("success", "Application submitted successfully!");
             return "redirect:/seeker/applications";
         } catch (Exception e) {
