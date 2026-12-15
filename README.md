@@ -176,3 +176,6 @@ mvn test
 
 **Task Link (add in YouTube description & this README):**  
 https://www.freeinternships.in/blog/
+ 
+"## Project Completion" 
+"Job Portal Platform development and testing completed." 
