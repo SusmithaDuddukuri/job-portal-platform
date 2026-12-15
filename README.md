@@ -5,8 +5,8 @@
 - **Company:** Data Alcott Systems
 - **Task Link:** https://www.freeinternships.in/blog/
 - **GitHub:** https://github.com/SusmithaDudukuri/job-portal-platform
-- **YouTube Demo:** (add after upload)
-- **Live URL:** (add after deploy)
+- **YouTube Demo:** https://youtu.be/pbbDxqrN17E
+- **Live URL:** https://job-portal-platform-mccc.onrender.com
 
 ---
 
